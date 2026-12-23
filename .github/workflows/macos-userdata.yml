@@ -48,10 +48,8 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: tb710fu-macos-userdata
+  group: tb710fu-macos-userdata-${{ github.ref_name }}
   cancel-in-progress: false
-env:
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 defaults:
   run:
     shell: bash
@@ -129,7 +127,7 @@ jobs:
           retention-days: 7
   seed:
     if: ${{ inputs.build_data_seed }}
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -204,7 +202,7 @@ jobs:
 
   userdata:
     if: ${{ inputs.build_root_image }}
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
