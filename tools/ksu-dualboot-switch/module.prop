@@ -1,0 +1,6 @@
+id=unixnu_tb710fu_switch
+name=切换至 macOS（UniXNU 双系统）
+version=v1.0
+versionCode=100
+author=TB710FU DualBoot
+description=默认直接启动安卓（A 槽），日常开机/重启零延迟。想进入 macOS 27.3 时，点击本模块右侧「操作 / ▶」按钮即可切至 B 槽并自动重启进入 macOS；在 macOS 中重启并在 UEFI 菜单点「Android」即可切回并自动恢复默认启动安卓。

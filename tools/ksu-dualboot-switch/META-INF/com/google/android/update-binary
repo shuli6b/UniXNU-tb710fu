@@ -1,0 +1,4 @@
+#!/sbin/sh
+umask 022
+ui_print() { echo "$1"; }
+exit 0

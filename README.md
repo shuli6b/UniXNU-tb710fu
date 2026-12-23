@@ -2,7 +2,7 @@
 
 Clean-room [UniXNU](https://github.com/UniXNU/UniXNU) port bringing native **macOS 27.3 (`26C5035r`, arm64e)** to the **Lenovo Xiaoxin Pad Pro GT (`TB710FU`, Qualcomm Snapdragon 8 Gen 3 / `SM8650Q-AB` 6-core)** — booting from internal UFS APFS into a **60/120/144 Hz zero-copy 4-pipe DPU + Adreno 750 NativeMetal** desktop with **5 Gbps USB 3.0 OTG**, **Iris33 hardware H.264/HEVC decode & encode**, **four-speaker AudioReach playback & dual-mic capture**, **Lenovo 3-pin Pogo keyboard & touchpad**, **STK6B9X auto-brightness & gravity auto-rotate**, **front & rear Virtual UVC camera**, **native Wi-Fi 7 & Bluetooth**, **NT36532 touchscreen**, and **ADSP GLINK battery telemetry**.
 
-> **Status**: [`STATUS.md`](STATUS.md) · **Build & Flash Skill (中文)**: [`docs/skills/tb710fu-build-flash/SKILL.md`](docs/skills/tb710fu-build-flash/SKILL.md) · **Sponsor**: [赞赏码](assets/sponsor/reward-qrcode.png) · [说明](docs/SPONSOR.md)
+> **Status**: [`STATUS.md`](STATUS.md) · **Build & Flash Skill (中文)**: [`docs/skills/tb710fu-build-flash/SKILL.md`](docs/skills/tb710fu-build-flash/SKILL.md) · **双系统自建与避坑指南 (中文)**: [`docs/DUALBOOT_NOTES_ZH.md`](docs/DUALBOOT_NOTES_ZH.md)
 
 ## Hardware Target
 
@@ -38,8 +38,8 @@ Clean-room [UniXNU](https://github.com/UniXNU/UniXNU) port bringing native **mac
 | Path | Responsibility |
 | --- | --- |
 | `board.toml`, `configs/`, `hardware.toml`, `soc/` | Pinned TB710FU board profile, SM8650Q-AB 6-core topology, canonical boot-args (`< 1024 B`), and XNU defconfig |
-| `assets/verified/`, `assets/sponsor/` | Verified `NGPUADD2` runtime addon, TrustCache, `sensors.pack`, `SHA256SUMS.txt`, and sponsor QR |
-| `docs/` | Subsystem references: `HARDWARE.md`, `BOOT_ARGS.md`, `MEMORY_MAP_8GB.md`, `GPU_REFERENCE_A750.md`, `VIDEO_IRIS.md`, `APPLE_AVD.md`, `MINECRAFT_AND_UI.md`, `WIFI_WCN7850.md`, `BLUETOOTH_WCN7850.md`, `AUDIO_AW88461_ADSP.md`, `INPUT_TOUCH_KEYS.md`, `PLATFORM_BACKLIGHT_RTC.md`, `POWER_BATTERY.md`, `USB_CDC_PORT.md`, `UEFI_PORT.md`, `FLASH_UFS.md`, `SOURCE_STORAGE_ABI.md`, `PROGT_PERIPHERALS.md`, `SPONSOR.md` |
+| `assets/verified/` | Verified `NGPUADD2` runtime addon, TrustCache, `sensors.pack`, and `SHA256SUMS.txt` |
+| `docs/` | Subsystem references: `DUALBOOT_NOTES_ZH.md`, `HARDWARE.md`, `BOOT_ARGS.md`, `MEMORY_MAP_8GB.md`, `GPU_REFERENCE_A750.md`, `VIDEO_IRIS.md`, `APPLE_AVD.md`, `MINECRAFT_AND_UI.md`, `WIFI_WCN7850.md`, `BLUETOOTH_WCN7850.md`, `AUDIO_AW88461_ADSP.md`, `INPUT_TOUCH_KEYS.md`, `PLATFORM_BACKLIGHT_RTC.md`, `POWER_BATTERY.md`, `USB_CDC_PORT.md`, `UEFI_PORT.md`, `FLASH_UFS.md`, `SOURCE_STORAGE_ABI.md`, `PROGT_PERIPHERALS.md` |
 | `package/`, `hal/`, `tools/` | Board XNU archives (`Tb710fuA750`, `Tb710fuIris`, `Tb710fuOtg`, `Tb710fuWifi`, `Tb710fuBluetooth`, `Tb710fuInput`, `Tb710fuSensors`, `Tb710fuCamera`, `Tb710fuAdsp`, `Tb710fuPower`, `Tb710fuAudio`, `Tb710fuUsbCdc`, `Tb710fuSourceStorage`, `GopDisplay*`, `Tb710fuCpuFreq`), CoreAudio HAL, and `tb710fu-controls` |
 | `scripts/`, `patches/`, `.github/workflows/` | Per-archive build scripts, host unit tests, scoped XNU/NativeMetal patches (`0001`–`0048`), and GitHub Actions workflows |
 
@@ -62,10 +62,6 @@ Clean-room [UniXNU](https://github.com/UniXNU/UniXNU) port bringing native **mac
 - **USB 3.0 OTG & CDC**: `Tb710fuOtg` defaults to `kern.tb710fu_otg_usb3=8` (5 Gbps); pass `tb710fu-otg-usb3=0` for USB 2.0 fallback.
 - **WCN7850 Coexistence**: `Tb710fuBluetoothPower.c` must not pull `WLAN_EN` (GPIO 16) low while Wi-Fi PCIe is active.
 
-## Credits & Sponsor
+## Credits
 
 - **References**: [UniXNU](https://github.com/UniXNU/UniXNU), [breezeczz/UniXNU-caihong](https://github.com/breezeczz/UniXNU-caihong), [fakerUZI/tb710fu-macos](https://github.com/fakerUZI/tb710fu-macos), [progt measurements](docs/PROGT_PERIPHERALS.md).
-
-<img src="assets/sponsor/reward-qrcode.png" alt="赞赏码 · 无名" width="220">
-
-扫码赞赏，金额随意；赞赏纯属自愿，不换功能排期或技术支持。完整说明见 [`docs/SPONSOR.md`](docs/SPONSOR.md)。
